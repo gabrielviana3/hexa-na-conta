@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hexa na Conta — Probabilidade da Copa 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <i data-lucide="trophy" width="18" height="18"></i>
+    HEXA NA CONTA
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="show('home')"><i data-lucide="home" width="13" height="13"></i> Início</a></li>
+    <li><a onclick="show('album')"><i data-lucide="book-open" width="13" height="13"></i> Álbum</a></li>
+    <li><a onclick="show('jogador')"><i data-lucide="star" width="13" height="13"></i> Jogador</a></li>
+    <li><a onclick="show('repetida')"><i data-lucide="target" width="13" height="13"></i> Repetidas</a></li>
+    <li><a onclick="show('explicacao')"><i data-lucide="graduation-cap" width="13" height="13"></i> Como Funciona</a></li>
+    <li><a onclick="show('creditos')"><i data-lucide="users" width="13" height="13"></i> Créditos</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="home" class="page active">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-tag">
+          <i data-lucide="calculator" width="12" height="12"></i>
+          Probabilidade &amp; Copa do Mundo 2026
+        </div>
+        <h1>Hexa<em>na Conta</em></h1>
+        <p class="hero-desc">
+          Descubra a matemática por trás do álbum Panini da Copa 2026.
+          Calcule probabilidades reais com teoria das probabilidades e análise combinatória.
+        </p>
+      </div>
+
+      <!-- Pacotinho SVG desenhado à mão -->
+      <div class="hero-packet">
+        <svg class="packet-svg" viewBox="0 0 120 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Corpo do pacotinho -->
+          <rect x="10" y="20" width="100" height="140" rx="6" fill="#002776"/>
+          <rect x="10" y="20" width="100" height="140" rx="6" stroke="#ffdf00" stroke-width="2"/>
+          <!-- Faixa verde -->
+          <rect x="10" y="95" width="100" height="30" fill="#009c3b"/>
+          <!-- Faixa amarela topo -->
+          <rect x="10" y="20" width="100" height="14" rx="6" fill="#ffdf00"/>
+          <rect x="10" y="26" width="100" height="8" fill="#ffdf00"/>
+          <!-- Texto WC 2026 -->
+          <text x="60" y="80" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="13" fill="#ffdf00" letter-spacing="2">COPA 2026</text>
+          <!-- Troféu simples -->
+          <rect x="50" y="38" width="20" height="14" rx="2" fill="#ffdf00" opacity="0.9"/>
+          <rect x="54" y="52" width="12" height="5" fill="#ffdf00" opacity="0.9"/>
+          <rect x="48" y="56" width="24" height="3" rx="1" fill="#ffdf00" opacity="0.9"/>
+          <path d="M50 42 Q42 44 43 52 Q50 55 50 52" fill="#ffdf00" opacity="0.9"/>
+          <path d="M70 42 Q78 44 77 52 Q70 55 70 52" fill="#ffdf00" opacity="0.9"/>
+          <!-- Panini texto na faixa -->
+          <text x="60" y="115" text-anchor="middle" font-family="serif" font-size="11" fill="#fff" font-weight="bold" letter-spacing="3">PANINI</text>
+          <!-- Faixa inferior -->
+          <rect x="10" y="145" width="100" height="15" rx="0" fill="#ffdf00" opacity="0.15"/>
+          <text x="60" y="155" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffdf00" opacity="0.7">7 FIGURINHAS</text>
+          <!-- Picotado topo -->
+          <line x1="10" y1="20" x2="110" y2="20" stroke="#ffdf00" stroke-width="1.5" stroke-dasharray="4 3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stripe"></div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat">
+        <div class="stat-num">980</div>
+        <div class="stat-desc">figurinhas no álbum</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7</div>
+        <div class="stat-desc">por pacotinho</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">~1.015</div>
+        <div class="stat-desc">pacotes em média</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">R$7.100</div>
+        <div class="stat-desc">custo estimado sem trocas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="cards-section">
+    <div class="cards-label">Escolha o que calcular</div>
+    <div class="cards-grid">
+
+      <div class="card" onclick="show('album')">
+        <div class="card-icon">
+          <i data-lucide="book-open" width="18" height="18"></i>
+        </div>
+        <h3>Custo do Álbum Completo</h3>
+        <p>Quantos pacotes e quanto dinheiro para completar o álbum, sem nenhuma troca?</p>
+        <div class="card-arrow">
+          Calcular <i data-lucide="arrow-right" width="13" height="13"></i>
+        </div>
+      </div>
+
+      <div class="card" onclick="show('jogador')">
+        <div class="card-icon">
+          <i data-lucide="star" width="18" height="18"></i>
+        </div>
+        <h3>Achar um Jogador</h3>
+        <p>Quantos pacotes até encontrar a figurinha do seu jogador favorito?</p>
+        <div class="card-arrow">
+          Calcular <i data-lucide="arrow-right" width="13" height="13"></i>
+        </div>
+      </div>
+
+      <div class="card" onclick="show('repetida')">
+        <div class="card-icon">
+          <i data-lucide="target" width="18" height="18"></i>
+        </div>
+        <h3>Pacote Sem Repetição</h3>
+        <p>Com seu álbum atual, qual a chance de abrir um pacote sem nenhuma repetida?</p>
+        <div class="card-arrow">
+          Calcular <i data-lucide="arrow-right" width="13" height="13"></i>
+        </div>
+      </div>
+
+      <div class="card" onclick="show('explicacao')">
+        <div class="card-icon">
+          <i data-lucide="graduation-cap" width="18" height="18"></i>
+        </div>
+        <h3>Como Funciona</h3>
+        <p>As fórmulas e teorias matemáticas por trás de cada cálculo desta calculadora.</p>
+        <div class="card-arrow">
+          Aprender <i data-lucide="arrow-right" width="13" height="13"></i>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>Feira de Matemática &middot; ISEPAM &middot; Campos dos Goytacazes &middot; 2026</footer>
+</div>
+
+<!-- ══════════════ ÁLBUM COMPLETO ══════════════ -->
+<div id="album" class="page">
+  <div class="calc-page">
+    <button class="back-btn" onclick="show('home')">
+      <i data-lucide="arrow-left" width="13" height="13"></i> Voltar
+    </button>
+
+    <div class="page-header">
+      <h2>Custo do<br><span>Álbum Completo</span></h2>
+      <p>Calcula quantos pacotinhos e quanto dinheiro você precisaria em média para completar o álbum, sem nenhuma troca de figurinhas.</p>
+    </div>
+
+    <div class="form-group">
+      <label>Figurinhas já coletadas</label>
+      <input type="number" id="album-coletadas" placeholder="0" min="0" max="979">
+      <div class="hint">Deixe 0 para calcular do zero.</div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Total no álbum</label>
+        <input type="number" id="album-total" value="980" min="1">
+        <div class="hint">Panini Copa 2026: 980</div>
+      </div>
+      <div class="form-group">
+        <label>Figurinhas por pacote</label>
+        <input type="number" id="album-porpacote" value="7" min="1">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Preço por pacote (R$)</label>
+      <input type="number" id="album-preco" value="7.00" min="0" step="0.01">
+    </div>
+
+    <button class="btn-calc" onclick="calcAlbum()">
+      <i data-lucide="calculator" width="16" height="16"></i>
+      Calcular
+    </button>
+
+    <div class="result-box" id="album-result">
+      <div class="result-header">
+        <i data-lucide="bar-chart-2" width="14" height="14" style="color:#ffdf00"></i>
+        <span>Resultado estimado (esperança matemática)</span>
+      </div>
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-value" id="r-figurinhas">—</div>
+          <div class="result-label">Figurinhas</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value" id="r-pacotes">—</div>
+          <div class="result-label">Pacotinhos</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value" id="r-custo">—</div>
+          <div class="result-label">Custo total</div>
+        </div>
+      </div>
+      <div class="result-note" id="r-nota"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ JOGADOR ══════════════ -->
+<div id="jogador" class="page">
+  <div class="calc-page">
+    <button class="back-btn" onclick="show('home')">
+      <i data-lucide="arrow-left" width="13" height="13"></i> Voltar
+    </button>
+
+    <div class="page-header">
+      <h2>Achar um<br><span>Jogador Específico</span></h2>
+      <p>Quantos pacotes você precisaria abrir em média para encontrar a figurinha de um jogador específico?</p>
+    </div>
+
+    <div class="form-group">
+      <label>Nome do jogador (opcional)</label>
+      <input type="text" id="jogador-nome" placeholder="Ex: Vinicius Jr.">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Total no álbum</label>
+        <input type="number" id="jogador-total" value="980" min="1">
+      </div>
+      <div class="form-group">
+        <label>Figurinhas por pacote</label>
+        <input type="number" id="jogador-porpacote" value="7" min="1">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Preço por pacote (R$)</label>
+      <input type="number" id="jogador-preco" value="7.00" min="0" step="0.01">
+    </div>
+
+    <button class="btn-calc" onclick="calcJogador()">
+      <i data-lucide="calculator" width="16" height="16"></i>
+      Calcular
+    </button>
+
+    <div class="result-box" id="jogador-result">
+      <div class="result-header">
+        <i data-lucide="bar-chart-2" width="14" height="14" style="color:#ffdf00"></i>
+        <span id="j-result-title">Resultado</span>
+      </div>
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-value" id="j-prob">—</div>
+          <div class="result-label">Chance por pacote</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value" id="j-pacotes">—</div>
+          <div class="result-label">Pacotes em média</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value" id="j-custo">—</div>
+          <div class="result-label">Custo médio</div>
+        </div>
+      </div>
+      <div class="result-note" id="j-nota"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ REPETIDAS ══════════════ -->
+<div id="repetida" class="page">
+  <div class="calc-page">
+    <button class="back-btn" onclick="show('home')">
+      <i data-lucide="arrow-left" width="13" height="13"></i> Voltar
+    </button>
+
+    <div class="page-header">
+      <h2>Pacote Sem<br><span>Repetição</span></h2>
+      <p>Com o álbum parcialmente preenchido, qual a chance de abrir um pacote e todas as figurinhas serem inéditas?</p>
+    </div>
+
+    <div class="form-group">
+      <label>Figurinhas já coletadas</label>
+      <input type="number" id="rep-coletadas" placeholder="Ex: 400" min="0" max="979">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Total no álbum</label>
+        <input type="number" id="rep-total" value="980" min="1">
+      </div>
+      <div class="form-group">
+        <label>Figurinhas por pacote</label>
+        <input type="number" id="rep-porpacote" value="7" min="1">
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calcRepetida()">
+      <i data-lucide="calculator" width="16" height="16"></i>
+      Calcular
+    </button>
+
+    <div class="result-box" id="rep-result">
+      <div class="result-header">
+        <i data-lucide="bar-chart-2" width="14" height="14" style="color:#ffdf00"></i>
+        <span>Probabilidade do pacote sem repetição</span>
+      </div>
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-value" id="rp-prob">—</div>
+          <div class="result-label">Probabilidade</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value" id="rp-faltam">—</div>
+          <div class="result-label">Faltando</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value" id="rp-pct">—</div>
+          <div class="result-label">Álbum completo</div>
+        </div>
+      </div>
+      <div class="result-note" id="rp-nota"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ EXPLICAÇÃO ══════════════ -->
+<div id="explicacao" class="page">
+  <div class="calc-page">
+    <button class="back-btn" onclick="show('home')">
+      <i data-lucide="arrow-left" width="13" height="13"></i> Voltar
+    </button>
+
+    <div class="page-header">
+      <h2>Como a<br><span>Matemática Funciona</span></h2>
+      <p>Os conceitos e fórmulas por trás dos cálculos desta calculadora, baseados em literatura acadêmica.</p>
+    </div>
+
+    <div class="explain-box">
+      <div class="explain-box-header">
+        <i data-lucide="book" width="14" height="14" style="color:#ffdf00"></i>
+        <h3>O Problema do Colecionador</h3>
+      </div>
+      <div class="explain-body">
+        <p>O <strong>Coupon Collector's Problem</strong> é um problema clássico de probabilidade: dado N tipos diferentes de itens sorteados aleatoriamente com reposição, quantas coletas são necessárias até obter pelo menos um de cada tipo?</p>
+        <p style="margin-top:0.6rem">O valor esperado de coletas (esperança matemática) é dado por:</p>
+        <div class="formula">E(T) = N &times; H(N) = N &times; (1 + 1/2 + 1/3 + ... + 1/N)</div>
+        <p>Onde H(N) é o N-ésimo número harmônico. Para o álbum da Copa 2026 com N = 980:</p>
+        <div class="formula">E(T) = 980 &times; H(980) &asymp; 7.106 figurinhas &asymp; 1.015 pacotes</div>
+        <p class="ref">Erdős &amp; Rényi (1961) &middot; Flajolet, Gardy &amp; Thimonier — "Birthday paradox, coupon collectors, caching algorithms", Discrete Applied Mathematics, 39, 1992.</p>
+      </div>
+    </div>
+
+    <div class="explain-box">
+      <div class="explain-box-header">
+        <i data-lucide="star" width="14" height="14" style="color:#ffdf00"></i>
+        <h3>Distribuição Geométrica — Achar um Jogador</h3>
+      </div>
+      <div class="explain-body">
+        <p>A probabilidade de encontrar uma figurinha específica em um único sorteio é <strong>1/N</strong>. O número de tentativas até o primeiro sucesso segue uma <strong>distribuição geométrica</strong>. A probabilidade de achar o jogador em pelo menos um dos k sorteios de um pacote é:</p>
+        <div class="formula">P = 1 &minus; (1 &minus; 1/N)<sup>k</sup></div>
+        <p>O número esperado de pacotes até encontrar a figurinha é:</p>
+        <div class="formula">E(pacotes) = 1 / P &asymp; N / k = 980 / 7 &asymp; 140 pacotes</div>
+        <p class="ref">Feller, W. — "An Introduction to Probability Theory and Its Applications", Vol. 1, Wiley, 1968.</p>
+      </div>
+    </div>
+
+    <div class="explain-box">
+      <div class="explain-box-header">
+        <i data-lucide="target" width="14" height="14" style="color:#ffdf00"></i>
+        <h3>Análise Combinatória — Pacote Sem Repetição</h3>
+      </div>
+      <div class="explain-body">
+        <p>Se você já tem <strong>c</strong> figurinhas de um total de <strong>N</strong>, a probabilidade de as próximas k figurinhas de um pacote serem todas inéditas é calculada sem reposição dentro do pacote:</p>
+        <div class="formula">P = [(N&minus;c)/N] &times; [(N&minus;c&minus;1)/(N&minus;1)] &times; ... &times; [(N&minus;c&minus;k+1)/(N&minus;k+1)]</div>
+        <p>Conforme c cresce (álbum mais cheio), esta probabilidade cai rapidamente — é por isso que as repetidas se tornam frustrantes no final da coleção.</p>
+        <p class="ref">Graham, Knuth &amp; Patashnik — "Concrete Mathematics", Addison-Wesley, 2ª ed., 1994.</p>
+      </div>
+    </div>
+
+    <div class="explain-box">
+      <div class="explain-box-header">
+        <i data-lucide="info" width="14" height="14" style="color:#ffdf00"></i>
+        <h3>Contexto Real: Copa 2026</h3>
+      </div>
+      <div class="explain-body">
+        <ul>
+          <li>980 figurinhas no álbum oficial Panini (68 especiais)</li>
+          <li>48 seleções participantes — o maior álbum da história</li>
+          <li>7 figurinhas por pacote · R$ 7,00 por pacote</li>
+          <li>Custo médio estimado para completar sem trocas: <strong>~R$ 7.100</strong></li>
+          <li>Copa realizada entre 11 de junho e 19 de julho de 2026</li>
+        </ul>
+        <p class="ref">Fonte: Panini Brasil (panini.com.br) &middot; CNN Brasil, maio 2026 &middot; Diário de Pernambuco, maio 2026.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ CRÉDITOS ══════════════ -->
+<div id="creditos" class="page">
+  <div class="credits-page">
+    <button class="back-btn" onclick="show('home')">
+      <i data-lucide="arrow-left" width="13" height="13"></i> Voltar
+    </button>
+
+    <div class="credits-hero">
+      <h1>HEXA NA CONTA</h1>
+      <p>Projeto de Feira de Matemática &middot; Copa do Mundo FIFA 2026</p>
+    </div>
+
+    <div class="credits-stripe"></div>
+
+    <div class="credits-block">
+      <div class="credits-block-header">
+        <i data-lucide="users" width="13" height="13" style="color:#ffdf00"></i>
+        <span>Integrantes do Projeto</span>
+      </div>
+      <div class="member-list">
+        <div class="member">
+          <div class="member-num">01</div>
+          <div class="member-name">Bernardo Manhães</div>
+        </div>
+        <div class="member">
+          <div class="member-num">02</div>
+          <div class="member-name">Heitor Lima</div>
+        </div>
+        <div class="member">
+          <div class="member-num">03</div>
+          <div class="member-name">Abner Santos</div>
+        </div>
+        <div class="member">
+          <div class="member-num">04</div>
+          <div class="member-name">João Victor Freita</div>
+        </div>
+        <div class="member">
+          <div class="member-num">05</div>
+          <div class="member-name">Gabriel Viana</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="isepam-block">
+      <h3>Instituição</h3>
+      <p>
+        <strong style="color:#fff">Instituto Superior de Educação Professor Aldo Muylaert — ISEPAM</strong><br>
+        Instituição pública estadual mantida pela FAETEC, fundada em 1895 como Escola Normal de Campos — a primeira de toda a região Norte Fluminense e a segunda do Estado do Rio de Janeiro. Localizada na Av. Deputado Alair Ferreira, 37 — Parque Turf Club, Campos dos Goytacazes, RJ.
+      </p>
+    </div>
+
+    <div class="refs-block">
+      <h3>Referências Matemáticas</h3>
+      <p>
+        Erdős &amp; Rényi (1961) &middot;
+        Flajolet, Gardy &amp; Thimonier — Discrete Applied Mathematics, 1992 &middot;
+        Feller, W. — Introduction to Probability Theory, Wiley, 1968 &middot;
+        Graham, Knuth &amp; Patashnik — Concrete Mathematics, Addison-Wesley, 1994 &middot;
+        Panini Brasil — panini.com.br &middot; Dados oficiais Copa do Mundo FIFA 2026
+      </p>
+    </div>
+
+  </div>
+  <footer>Feira de Matemática &middot; ISEPAM &middot; Campos dos Goytacazes &middot; 2026</footer>
+</div>
+
+<script src="script.js"></script>
+<script>
+  // Inicializa os ícones Lucide
+  lucide.createIcons();
+</script>
+</body>
+</html>
